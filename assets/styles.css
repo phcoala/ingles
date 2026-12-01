@@ -265,6 +265,16 @@ body{
   line-height:1.6; font-style:italic;
 }
 
+/* palavra destacada dentro da frase */
+.hl{
+  color:var(--gold-soft);
+  background:rgba(201,162,39,.13);
+  padding:0;
+  border-radius:3px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
 /* ---------------- encerramento ---------------- */
 .end h2{
   font-family:var(--serif); font-weight:500;
