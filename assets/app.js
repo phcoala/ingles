@@ -119,7 +119,6 @@ PAIRS.forEach((pair, i) => {
 addSlide(`
   <p class="eyebrow">Fim</p>
   <h2>Obrigado!</h2>
-  <p>Perguntas?</p>
   <div class="rule"></div>
   <p>${NAMES.join(" · ")} — Turma 301</p>
 `, { cls: "end", label: "Fim" });
