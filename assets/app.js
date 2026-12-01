@@ -60,6 +60,13 @@ const pad = n => String(n).padStart(2, "0");
 /* cada palavra vem seguida da frase em que ela aparece */
 const PAIRS = WORDS.map((word, i) => ({ word, sentence: SENTENCES[i] }));
 
+/* destaca, na frase, a palavra que está sendo apresentada */
+function highlightWord(text, word) {
+  const safe = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp("\\b(" + safe + ")\\b", "i");
+  return text.replace(re, '<span class="hl">$1</span>');
+}
+
 /* ---------------- montagem dos slides ---------------- */
 const stage = document.getElementById("stage");
 let slides = [];
@@ -102,7 +109,7 @@ PAIRS.forEach((pair, i) => {
 
   addSlide(`
     <p class="kicker">Frase ${pad(i + 1)} · 15</p>
-    <blockquote>${pair.sentence.en}</blockquote>
+    <blockquote>${highlightWord(pair.sentence.en, pair.word.en)}</blockquote>
     <div class="rule small"></div>
     <p class="pt">${pair.sentence.pt}</p>
   `, { cls: "sentence", label: pair.sentence.en, group: "pair" });
